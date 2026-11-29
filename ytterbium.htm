@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTTERBIUM (Yb - 70) - Đồng Hồ Quang Học ¹⁷¹Yb &amp; Laser Yb³⁺ ~1030 nm</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        yb: {
+                            emerald: '#10b981',
+                            mint: '#34d399',
+                            cyan: '#06b6d4',
+                            sky: '#38bdf8',
+                            indigo: '#6366f1',
+                            amber: '#f59e0b',
+                        }
+                    },
+                    boxShadow: {
+                        'yb-emerald': '0 0 28px rgba(16, 185, 129, 0.36), 0 0 56px rgba(6, 182, 212, 0.2)',
+                        'yb-indigo': '0 0 28px rgba(99, 102, 241, 0.36), 0 0 56px rgba(16, 185, 129, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học tinh tế trên nền slate-950 */
+        .yb-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+    </style>
+</head>
+<body class="yb-grid text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền ngọc lục bảo/cyan của Ytterbium & chàm lượng tử -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-emerald-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-indigo-600/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-emerald-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu nguyên tố Yb-70 -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-yb-emerald group-hover:scale-105 transition-transform">
+                        70 Yb
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            YTTERBIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-emerald-400 tracking-widest mt-0.5">
+                            ¹⁷⁴YB • ¹⁷¹YB 578 nm • Yb³⁺ ~1030 nm
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng mượt mà -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-emerald-400 transition-colors">Tổng quan</a>
+                    <a href="#atom-model" class="hover:text-cyan-400 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties-spectrum" class="hover:text-indigo-400 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25 hover:shadow-yb-emerald transition-all flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications-quiz" class="hover:text-amber-400 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-mono">
+                        Lab ¹⁷¹Yb / Yb³⁺
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Yb-70 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các thông số nguyên tố -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-emerald-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-emerald-300">NHÓM LANTHANIDE • Z = 70</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-cyan-300">ĐỒNG HỒ QUANG HỌC ¹⁷¹YB (~578 nm)</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-indigo-300">LASER Yb³⁺ (~1030–1070 nm)</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-300 via-cyan-200 to-indigo-400">
+                            YTTERBIUM (Yb - 70)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Đồng Hồ Mạng Quang Học ¹⁷¹Yb &amp; Laser Công Suất Cao Yb³⁺
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Ytterbium (<span class="font-mono text-emerald-300 font-semibold">[Xe] 4f¹⁴ 6s²</span>) đánh dấu điểm hoàn tất phân lớp <strong class="text-emerald-300">4f¹⁴</strong> (14 electron lấp đầy trọn vẹn) trong chuỗi lanthanide, với đồng vị phổ biến nhất là <span class="font-mono text-cyan-300 font-semibold">¹⁷⁴Yb</span>. Chuyển dịch đồng hồ <span class="font-mono text-emerald-300 font-semibold">¹S₀ → ³P₀ (~578 nm)</span> của <span class="font-mono text-white">¹⁷¹Yb</span> đạt độ ổn định tần số cực cao, trong khi ion <span class="font-mono text-indigo-300 font-semibold">Yb³⁺</span> tạo nên các laser sợi quang và tinh thể hiệu suất cao quanh <span class="font-mono text-cyan-300 font-semibold">~1030–1070 nm</span>.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 text-slate-950 font-bold text-sm sm:text-base shadow-yb-emerald hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm (¹⁷¹Yb &amp; Yb³⁺ ~1030 nm)
+                        </a>
+                        <a href="#atom-model" class="px-6 py-3.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-indigo-400/40 hover:border-indigo-400 text-indigo-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-indigo-400"></i> Mô Hình Nguyên Tử ¹⁷⁴Yb
+                        </a>
+                    </div>
+
+                    <!-- Bảng thông số chuẩn của Ytterbium -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-emerald-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nguyên tử khối</div>
+                            <div class="text-sm sm:text-base font-mono font-extrabold text-emerald-300 mt-1">~173,05 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Số hiệu Z = 70</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-emerald-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-xs sm:text-sm font-mono font-bold text-white mt-1.5">[Xe] 4f¹⁴ 6s²</div>
+                            <div class="text-[10px] text-emerald-300 mt-0.5">2,8,18,32,8,2</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-cyan-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-sm sm:text-lg font-mono font-extrabold text-cyan-300 mt-1">~6,90–6,97 g/cm³</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Kim loại bạc mềm</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm nóng chảy</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-amber-300 mt-1">~824 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">1.097 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm sôi</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-indigo-300 mt-1">~1.196 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">1.469 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-emerald-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị phổ biến</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-white mt-1">¹⁷⁴Yb</div>
+                            <div class="text-[10px] text-cyan-300 mt-0.5">Lanthanide • Z=70</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố Yb-70 tương tác (Nhấp để chuyển chế độ) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="ybPeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa chế độ Đồng hồ nguyên tử quang học ¹⁷¹Yb (¹S₀ → ³P₀ ~578 nm) và Laser sợi quang / tinh thể Yb³⁺ (~1030–1070 nm)"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-emerald-400/65 shadow-yb-emerald transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardAtomicZ" class="font-mono text-4xl font-extrabold text-emerald-300 transition-colors">70</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono text-xs border border-emerald-400/40 transition-all">
+                                    Đồng hồ quang học ¹⁷¹Yb (~578 nm)
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 32, 8, 2</div>
+                            </div>
+                        </div>
+
+                        <div class="my-7 text-center">
+                            <div id="cardSymbolYb" class="font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-emerald-200 to-cyan-400 drop-shadow-[0_0_20px_rgba(16,185,129,0.65)] transition-all duration-500">
+                                Yb
+                            </div>
+                            <div class="text-xl font-display font-bold tracking-widest text-white uppercase mt-2">
+                                Ytterbium
+                            </div>
+                            <div id="cardModeSubtitle" class="text-xs font-mono text-emerald-300 mt-1.5">
+                                Chuyển dịch ¹S₀ → ³P₀ (~578 nm) • Độ chính xác lượng tử
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~173,05 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Chế độ hiển thị</span>
+                                <span id="cardModeSpec" class="text-cyan-300 font-bold text-sm">¹⁷¹Yb • ~578 nm</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-emerald-400"></i> Nhấp thẻ để đổi Đồng hồ ¹⁷¹Yb / Laser Yb³⁺ ~1030 nm
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ YTTERBIUM-174 (HTML5 CANVAS) -->
+        <section id="atom-model" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-emerald-400 to-indigo-500 shadow-yb-emerald"></span>
+                        Mô Hình Nguyên Tử Ytterbium-174 (¹⁷⁴Yb) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị phổ biến <span class="text-emerald-300 font-mono">¹⁷⁴Yb</span> gồm <span class="text-emerald-400 font-mono">70 proton</span> và <span class="text-slate-200 font-mono">104 neutron</span> dao động nhẹ tại tâm, bao quanh bởi <span class="text-cyan-300 font-mono">70 electron</span> trên 6 lớp vỏ (<span class="font-mono text-white">2, 8, 18, 32, 8, 2</span>), làm nổi bật phân lớp <span class="font-mono text-emerald-300">4f¹⁴</span> đã bão hòa đủ <strong class="text-white">14 electron</strong>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 bg-slate-900/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Proton (70)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (104)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block shadow-[0_0_8px_#22d3ee]"></span> Electron (70 • 14 e⁻ 4f¹⁴)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Yb-174 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[400px] sm:min-h-[500px]" id="atom-canvas-wrapper">
+                    <canvas id="ybAtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-emerald-300">¹⁷⁴Yb (70p + 104n)</span></div>
+                        <div id="ybPhotonHud" class="text-cyan-400">XUNG BỨC XẠ / PHOTON 4f¹⁴: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng thống kê phân bố electron từng lớp vỏ -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-emerald-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <button type="button" id="ybPlayPauseBtn"
+                                class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                <i id="ybPlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                <span id="ybPlayPauseText">Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="ybSpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="ybSpeedValue" class="font-mono text-emerald-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="ybSpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiển thị đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="toggleYbOrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-400 transition-colors duration-200">
+                                <span id="toggleYbOrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt hiệu ứng xung bức xạ/photon -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-cyan-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Xung bức xạ / photon 4f¹⁴</div>
+                                <div class="text-[11px] text-slate-400">Phát xạ lượng tử &amp; hào quang</div>
+                            </div>
+                            <button type="button" id="toggleYbPhotonBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyan-400 transition-colors duration-200">
+                                <span id="toggleYbPhotonKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi góc nhìn 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Chuyển đổi góc nhìn 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleYb3DBtn"
+                                class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold hover:bg-indigo-500/30 transition-all cursor-pointer">
+                                Góc nhìn: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng thống kê phân bố electron từng lớp vỏ (2, 8, 18, 32, 8, 2) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Phân bố electron từng lớp</span>
+                            <span class="text-emerald-300 font-bold">4f¹⁴ (đủ 14) • 70 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-6 gap-1.5 text-center font-mono">
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-emerald-950/70 border border-emerald-400/50">
+                                <div class="text-[10px] text-emerald-300">N (4f¹⁴)</div>
+                                <div class="text-xs font-bold text-emerald-200">32</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">O (n=5)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">P (n=6)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ, TÍNH CHẤT, SO SÁNH TRẠNG THÁI & BIỂU ĐỒ PHỔ TƯƠNG TÁC -->
+        <section id="properties-spectrum" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện 1878 & tinh chế -->
+                <div class="lg:col-span-6 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 hover:border-emerald-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Lịch Sử Khám Phá (1878 • Geneva)</h2>
+                                <p class="text-xs font-mono text-slate-400">Jean Charles Galissard de Marignac • Ytterby &amp; Ytterbia</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-white">1878</strong>, nhà hóa học Thụy Sĩ <strong class="text-emerald-300">Jean Charles Galissard de Marignac</strong> tại <strong class="text-cyan-300">Geneva</strong> đã phân tách các phân đoạn từ erbia (tách từ quặng có nguồn gốc địa danh <span class="font-mono text-amber-300">Ytterby</span>, Thụy Điển) và nhận ra một oxit đất hiếm mới mà ông gọi là <strong class="text-white">ytterbia</strong> (nguyên tố <strong class="text-emerald-300">Ytterbium</strong>).
+                            </p>
+                            <p>
+                                Sau đó, các nghiên cứu phân đoạn tinh vi hơn tiếp tục làm rõ tính chất riêng của Ytterbium và tách các nguyên tố đi kèm (như lutetium), trong khi kim loại Ytterbium tinh khiết được điều chế hiệu quả về sau nhờ các phương pháp khử nhiệt và tinh chế đất hiếm hiện đại.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-emerald-950/35 border border-emerald-400/25 text-xs text-emerald-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300 flex-shrink-0"></i>
+                        <span><strong>Lớp 4f bão hòa:</strong> Nguyên tử Yb trung hòa có cấu hình <span class="font-mono text-emerald-300 font-bold">[Xe] 4f¹⁴ 6s²</span> với phân lớp 4f đủ 14 electron, tạo nên đặc tính hóa học và quang phổ rất riêng.</span>
+                    </div>
+                </div>
+
+                <!-- Tính chất vật lý & hóa học của Ytterbium -->
+                <div class="lg:col-span-6 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 hover:border-indigo-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="gauge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Tính Chất Vật Lý &amp; Hóa Học</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại lanthanide mềm, dễ bay hơi tương đối so với lân cận</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Nguyên tử khối &amp; Đồng vị</span>
+                                <span class="font-mono font-bold text-emerald-300">~173,05 u • Phổ biến ¹⁷⁴Yb</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-cyan-300">[Xe] 4f¹⁴ 6s²</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng</span>
+                                <span class="font-mono font-bold text-amber-300">~6,90–6,97 g/cm³</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Điểm nóng chảy / Điểm sôi</span>
+                                <span class="font-mono font-bold text-indigo-300">~824 °C / ~1.196 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Đặc điểm hóa học</span>
+                                <span class="font-semibold text-slate-200 text-right">Hóa trị +3 bền vững (Yb³⁺); trạng thái +2 (Yb²⁺, 4f¹⁴) cũng tương đối dễ tiếp cận nhờ lớp 4f đầy</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Nhóm: Lanthanide (Z = 70)</span>
+                        <span class="text-emerald-300">¹⁷¹Yb ~578 nm • Yb³⁺ ~1030 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bộ chuyển đổi so sánh Yb³⁺ (4f¹³), Yb²⁺ (4f¹⁴) & Kim loại Yb (4f¹⁴ 6s²) + Biểu đồ phổ tương tác -->
+            <div class="rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-emerald-500/30 p-6 sm:p-8 shadow-yb-emerald space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Trạng thái điện tử &amp; quang phổ lượng tử</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            So Sánh Ion Yb³⁺ (4f¹³), Ion Yb²⁺ (4f¹⁴) &amp; Kim Loại Yb (4f¹⁴ 6s²) + Biểu Đồ Phổ
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnYbState3"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 shadow-yb-emerald transition-all cursor-pointer">
+                            Yb³⁺ (4f¹³ • Laser ~1030 nm)
+                        </button>
+                        <button type="button" id="btnYbState2"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer">
+                            Yb²⁺ (4f¹⁴ đầy • Đồng hồ ¹⁷¹Yb)
+                        </button>
+                        <button type="button" id="btnYbStateMetal"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            Kim loại Yb (4f¹⁴ 6s²)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả trạng thái -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="ybStateBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span id="ybStateBadgeText">Cấu hình 4f¹³ • Khuếch đại &amp; phát xạ laser ~1030–1070 nm</span>
+                        </div>
+
+                        <h4 id="ybStateTitle" class="font-display text-xl font-bold text-white">
+                            Ion Ytterbium(III) — Yb³⁺ (4f¹³)
+                        </h4>
+
+                        <p id="ybStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Ion <strong class="text-emerald-300">Yb³⁺ (4f¹³)</strong> có giản đồ mức năng lượng đơn giản với chỉ hai đa bội chính (²F₇/₂ và ²F₅/₂), giúp tránh hiện tượng tự dập tắt đa photon và đạt hiệu suất lượng tử rất cao trong sợi quang và tinh thể laser vùng <strong class="text-cyan-300">~1030–1070 nm</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Vai trò nổi bật:</div>
+                            <div id="ybStateHighlight" class="text-emerald-300 font-bold text-sm">Laser sợi quang / tinh thể Yb³⁺ ~1030 nm • Ít sinh nhiệt dư</div>
+                            <div id="ybStateNote" class="text-slate-400 font-sans pt-1">
+                                Khoảng cách năng lượng giữa bước sóng bơm (~915–976 nm) và phát xạ (~1030 nm) gần nhau nên hiệu suất chuyển đổi quang-quang rất cao.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ phổ quang học / chuyển dịch tương tác (550 nm -> 1120 nm) -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">PHỔ CHUYỂN DỊCH ĐỒNG HỒ ¹⁷¹Yb (~578 nm) &amp; PHÁT XẠ LASER Yb³⁺ (~1030 nm)</div>
+                                <div id="ybSpecHoverReadout" class="text-[11px] font-mono text-emerald-300 mt-0.5">
+                                    Di chuột qua biểu đồ để xem bước sóng (nm), vạch đồng hồ ¹⁷¹Yb (~578 nm) và dải laser Yb³⁺ (~1030 nm)
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-400/35 text-indigo-200 font-mono text-[11px] self-start sm:self-auto">
+                                550 – 1120 nm
+                            </span>
+                        </div>
+                        <canvas id="ybSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span class="text-emerald-300 font-bold">● ~578 nm: Vạch đồng hồ quang học ¹⁷¹Yb (¹S₀ → ³P₀)</span>
+                            <span class="text-cyan-300 font-bold">● ~1030 nm: Đỉnh phát xạ laser Yb³⁺</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM TƯƠNG TÁC (CHẾ ĐỘ A: ĐỒNG HỒ ¹⁷¹Yb | CHẾ ĐỘ B: LASER Yb³⁺ ~1030 nm) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emerald-950/35 backdrop-blur-xl border border-emerald-500/35 p-6 sm:p-10 shadow-yb-emerald">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC YTTERBIUM
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Thí Nghiệm Đồng Hồ Mạng Quang Học ¹⁷¹Yb &amp; Laser Yb³⁺ (~1030 nm)
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-emerald-300">Chế độ A: Đồng hồ mạng quang học ¹⁷¹Yb (~578 nm)</strong> và <strong class="text-cyan-300">Chế độ B: Laser &amp; khuếch đại công suất cao Yb³⁺ (~1030 nm)</strong> để điều chỉnh thông số và theo dõi mô phỏng trực tiếp.
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi chế độ phòng thí nghiệm -->
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnYbLabA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 shadow-yb-emerald transition-all cursor-pointer">
+                            Chế độ A: Đồng hồ ¹⁷¹Yb (578 nm)
+                        </button>
+                        <button type="button" id="btnYbLabB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: Laser Yb³⁺ (~1030 nm)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển thông số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Đồng hồ mạng quang học ¹⁷¹Yb -->
+                        <div id="ybClockPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-emerald-500/30 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="laserStabilitySlider" class="text-sm font-semibold text-white">Độ ổn định laser hỏi (clock laser):</label>
+                                    <span id="laserStabilityValue" class="text-2xl font-mono font-extrabold text-emerald-400">92%</span>
+                                </div>
+                                <input type="range" id="laserStabilitySlider" min="10" max="100" step="1" value="92"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-amber-500/70 via-cyan-400 to-emerald-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>10%</span>
+                                    <span>55%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="trapTempSlider" class="text-sm font-semibold text-white">Nhiệt độ bẫy nguyên tử (µK):</label>
+                                    <span id="trapTempValue" class="text-2xl font-mono font-extrabold text-cyan-400">2,5 µK</span>
+                                </div>
+                                <input type="range" id="trapTempSlider" min="0.5" max="20" step="0.5" value="2.5"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>0,5 µK (Siêu lạnh)</span>
+                                    <span>10 µK</span>
+                                    <span>20 µK</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Độ lệch tần số tương đối:</span>
+                                    <span id="clockFreqOffsetText" class="text-emerald-300 font-bold">1,8 × 10⁻¹⁷</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Độ chính xác thời gian ước tính:</span>
+                                    <span id="clockPrecisionText" class="text-cyan-300 font-bold">~1 giây / ~1,7 tỷ năm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Laser & khuếch đại công suất cao Yb³⁺ (~1030 nm) -->
+                        <div id="ybLaserPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-cyan-500/35 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="ybPumpSlider" class="text-sm font-semibold text-white">Công suất bơm quang học (W):</label>
+                                    <span id="ybPumpValue" class="text-2xl font-mono font-extrabold text-cyan-400">120 W</span>
+                                </div>
+                                <input type="range" id="ybPumpSlider" min="0" max="250" step="5" value="120"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-500/70 via-cyan-400 to-emerald-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>0 W</span>
+                                    <span>125 W</span>
+                                    <span>250 W</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="convEffSlider" class="text-sm font-semibold text-white">Hiệu suất chuyển đổi quang-quang (%):</label>
+                                    <span id="convEffValue" class="text-2xl font-mono font-extrabold text-emerald-400">68%</span>
+                                </div>
+                                <input type="range" id="convEffSlider" min="15" max="85" step="1" value="68"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-emerald-500/60 to-cyan-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>15%</span>
+                                    <span>50%</span>
+                                    <span>85%</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Công suất đầu ra (~1030 nm):</span>
+                                    <span id="ybLaserPowerOutText" class="text-emerald-300 font-bold">81,6 W</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Nhiệt dư ước tính:</span>
+                                    <span id="ybWasteHeatText" class="text-amber-300 font-bold">38,4 W</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ ghi chú khoa học của chế độ hiện tại -->
+                        <div id="ybLabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-emerald-300">Đồng hồ mạng quang học ¹⁷¹Yb (¹S₀ → ³P₀ ~578 nm):</strong> Hàng nghìn nguyên tử ¹⁷¹Yb được làm lạnh tới mức micro-Kelvin và giữ trong mạng giao thoa ánh sáng (optical lattice), cho phép khóa laser hỏi vào vạch chuyển dịch quang học tần số ~518 THz (~578 nm) với độ sai lệch cực nhỏ.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="yb-lab-canvas-wrapper">
+                            <canvas id="ybLabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="ybLabLeftTag" class="text-emerald-300">CHẾ ĐỘ A: ĐỒNG HỒ MẠNG QUANG HỌC ¹⁷¹Yb (~578 nm)</span>
+                                <span id="ybLabRightTag" class="text-cyan-300">CHUYỂN DỊCH ¹S₀ → ³P₀ • SIÊU ỔN ĐỊNH</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ỨNG DỤNG THỰC TIỄN & BÀI TRẮC NGHIỆM NHANH -->
+        <section id="applications-quiz" class="scroll-mt-20 space-y-16">
+            <!-- 4 nhóm ứng dụng tiêu biểu -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-emerald-400 to-cyan-400 shadow-yb-emerald"></span>
+                        4 Nhóm Ứng Dụng Tiêu Biểu Của Ytterbium
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Từ chuẩn thời gian quang học ¹⁷¹Yb, laser cắt/hàn công nghiệp đến khuếch đại sợi quang siêu nhanh và nghiên cứu lượng tử.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-emerald-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Đồng Hồ Nguyên Tử Quang Học Thế Hệ Mới</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đồng hồ mạng quang học <span class="font-mono text-emerald-300">¹⁷¹Yb</span> (chuyển dịch <span class="font-mono text-cyan-300">¹S₀ → ³P₀ ~578 nm</span>) đạt độ chính xác vượt trội so với chuẩn vi sóng truyền thống, hỗ trợ trắc địa lượng tử và định nghĩa chuẩn thời gian tương lai.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-cyan-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Laser Công Nghiệp Cắt, Hàn &amp; Vi Gia Công</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Laser sợi quang và tinh thể pha <span class="font-mono text-cyan-300">Yb³⁺</span> (~1030–1070 nm) có chất lượng chùm tia cao và hiệu suất lớn, được dùng phổ biến trong cắt/hàn kim loại chính xác, khắc laser và vi gia công linh kiện.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="radio" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Bộ Khuếch Đại Sợi Quang Siêu Nhanh</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nhờ phổ phát xạ đủ rộng quanh <span class="font-mono text-indigo-300">~1030 nm</span>, môi trường pha Yb³⁺ khuếch đại tốt các xung laser cực ngắn (femto giây / pico giây) phục vụ quang phổ siêu nhanh và khoa học vật liệu.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Cảm Biến, Đầu Dò &amp; Nghiên Cứu Lượng Tử</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Hợp kim ứng suất của Ytterbium được dùng trong đầu dò đo áp suất/ứng suất cơ học, đồng thời nguyên tử Yb siêu lạnh là nền tảng quan trọng cho mô phỏng lượng tử và đo lường chính xác cao.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi về Ytterbium -->
+            <div class="rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Trắc nghiệm tương tác</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Kiểm Tra Nhanh Kiến Thức Về Ytterbium (Yb - 70)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="ybQuizScore" class="text-emerald-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetYbQuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ybQuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-indigo-500 animate-pulse"></span>
+                <span>YTTERBIUM (Z = 70 • ¹⁷⁴Yb) • ĐỒNG HỒ QUANG HỌC ¹⁷¹Yb &amp; LASER Yb³⁺ ~1030 nm</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Nguyên tử khối: ~173,05 u • Cấu hình: [Xe] 4f¹⁴ 6s² • Khám phá: 1878 (Geneva)
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ NGUYÊN TỐ Yb-70 TƯƠNG TÁC (Đồng hồ ¹⁷¹Yb ~578 nm vs Laser Yb³⁺ ~1030 nm)
+            // =========================================================================
+            const ybPeriodicCard = document.getElementById('ybPeriodicCard');
+            const cardAtomicZ = document.getElementById('cardAtomicZ');
+            const cardModeBadge = document.getElementById('cardModeBadge');
+            const cardSymbolYb = document.getElementById('cardSymbolYb');
+            const cardModeSubtitle = document.getElementById('cardModeSubtitle');
+            const cardModeSpec = document.getElementById('cardModeSpec');
+            let isYbClockCard = true;
+
+            function toggleYbCardMode() {
+                isYbClockCard = !isYbClockCard;
+                if (isYbClockCard) {
+                    ybPeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-emerald-400/65 shadow-yb-emerald transition-all duration-500 hover:scale-[1.02]';
+                    cardAtomicZ.className = 'font-mono text-4xl font-extrabold text-emerald-300 transition-colors';
+                    cardModeBadge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono text-xs border border-emerald-400/40 transition-all';
+                    cardModeBadge.textContent = 'Đồng hồ quang học ¹⁷¹Yb (~578 nm)';
+                    cardSymbolYb.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-emerald-200 to-cyan-400 drop-shadow-[0_0_20px_rgba(16,185,129,0.65)] transition-all duration-500';
+                    cardModeSubtitle.className = 'text-xs font-mono text-emerald-300 mt-1.5';
+                    cardModeSubtitle.textContent = 'Chuyển dịch ¹S₀ → ³P₀ (~578 nm) • Độ chính xác lượng tử';
+                    cardModeSpec.className = 'text-cyan-300 font-bold text-sm';
+                    cardModeSpec.textContent = '¹⁷¹Yb • ~578 nm';
+                } else {
+                    ybPeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-indigo-400/65 shadow-yb-indigo transition-all duration-500 hover:scale-[1.02]';
+                    cardAtomicZ.className = 'font-mono text-4xl font-extrabold text-indigo-300 transition-colors';
+                    cardModeBadge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 font-mono text-xs border border-indigo-400/40 transition-all';
+                    cardModeBadge.textContent = 'Laser sợi quang / tinh thể Yb³⁺';
+                    cardSymbolYb.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-indigo-400 drop-shadow-[0_0_20px_rgba(99,102,241,0.6)] transition-all duration-500';
+                    cardModeSubtitle.className = 'text-xs font-mono text-indigo-300 mt-1.5';
+                    cardModeSubtitle.textContent = 'Phát xạ ~1030–1070 nm • Hiệu suất cao & siêu nhanh';
+                    cardModeSpec.className = 'text-emerald-300 font-bold text-sm';
+                    cardModeSpec.textContent = 'Yb³⁺ • ~1030 nm';
+                }
+            }
+
+            ybPeriodicCard.addEventListener('click', toggleYbCardMode);
+            ybPeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleYbCardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ YTTERBIUM-174 (70p + 104n, 6 LỚP VỎ 2, 8, 18, 32, 8, 2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('ybAtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+            const ybPlayPauseBtn = document.getElementById('ybPlayPauseBtn');
+            const ybPlayPauseIcon = document.getElementById('ybPlayPauseIcon');
+            const ybPlayPauseText = document.getElementById('ybPlayPauseText');
+            const ybSpeedSlider = document.getElementById('ybSpeedSlider');
+            const ybSpeedValue = document.getElementById('ybSpeedValue');
+            const toggleYbOrbitsBtn = document.getElementById('toggleYbOrbitsBtn');
+            const toggleYbOrbitsKnob = document.getElementById('toggleYbOrbitsKnob');
+            const toggleYbPhotonBtn = document.getElementById('toggleYbPhotonBtn');
+            const toggleYbPhotonKnob = document.getElementById('toggleYbPhotonKnob');
+            const toggleYb3DBtn = document.getElementById('toggleYb3DBtn');
+            const ybPhotonHud = document.getElementById('ybPhotonHud');
+
+            let ybAtomPlaying = true;
+            let ybSpeed = 1.0;
+            let showYbOrbits = true;
+            let showYbPhotons = true;
+            let ybIs3D = true;
+            let lastYbAtomTs = 0;
+            let ybSimTime = 0;
+
+            // Phân bố electron Ytterbium (Z = 70): [2, 8, 18, 32, 8, 2] = 70
+            const ybShells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.35, tiltY: 0.44, angle: 0.20 },
+                { name: 'L', count: 8,  radiusRatio: 0.28, speed: 1.85, tiltY: 0.44, angle: -0.34 },
+                { name: 'M', count: 18, radiusRatio: 0.42, speed: 1.40, tiltY: 0.44, angle: 0.46 },
+                { name: 'N', count: 32, radiusRatio: 0.58, speed: 1.05, tiltY: 0.44, angle: -0.16 }, // Chứa phân lớp 4f14 đầy 14 electron
+                { name: 'O', count: 8,  radiusRatio: 0.74, speed: 0.82, tiltY: 0.44, angle: 0.30 },
+                { name: 'P', count: 2,  radiusRatio: 0.89, speed: 0.62, tiltY: 0.44, angle: -0.44 }
+            ];
+
+            // Hạt nhân Yb-174: 70 proton + 104 neutron = 174 nucleon
+            const ybNucleons = [];
+            const totalYbNucleons = 174;
+            for (let i = 0; i < totalYbNucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalYbNucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalYbNucleons);
+                ybNucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 70,
+                    phase: i * 0.62
+                });
+            }
+            for (let i = ybNucleons.length - 1; i > 0; i--) {
+                const j = (i * 73 + 11) % (i + 1);
+                const tmp = ybNucleons[i].isProton;
+                ybNucleons[i].isProton = ybNucleons[j].isProton;
+                ybNucleons[j].isProton = tmp;
+            }
+
+            const ybPhotonPulses = [];
+
+            function resizeYbAtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeYbAtomCanvas);
+            resizeYbAtomCanvas();
+
+            ybPlayPauseBtn.addEventListener('click', () => {
+                ybAtomPlaying = !ybAtomPlaying;
+                ybPlayPauseIcon.setAttribute('data-lucide', ybAtomPlaying ? 'pause' : 'play');
+                ybPlayPauseText.textContent = ybAtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            ybSpeedSlider.addEventListener('input', (e) => {
+                ybSpeed = parseFloat(e.target.value);
+                ybSpeedValue.textContent = ybSpeed.toFixed(1) + 'x';
+            });
+
+            toggleYbOrbitsBtn.addEventListener('click', () => {
+                showYbOrbits = !showYbOrbits;
+                toggleYbOrbitsBtn.setAttribute('aria-pressed', showYbOrbits);
+                toggleYbOrbitsBtn.classList.toggle('bg-emerald-400', showYbOrbits);
+                toggleYbOrbitsBtn.classList.toggle('bg-slate-700', !showYbOrbits);
+                toggleYbOrbitsKnob.classList.toggle('translate-x-5', showYbOrbits);
+                toggleYbOrbitsKnob.classList.toggle('translate-x-0', !showYbOrbits);
+            });
+
+            toggleYbPhotonBtn.addEventListener('click', () => {
+                showYbPhotons = !showYbPhotons;
+                toggleYbPhotonBtn.setAttribute('aria-pressed', showYbPhotons);
+                toggleYbPhotonBtn.classList.toggle('bg-cyan-400', showYbPhotons);
+                toggleYbPhotonBtn.classList.toggle('bg-slate-700', !showYbPhotons);
+                toggleYbPhotonKnob.classList.toggle('translate-x-5', showYbPhotons);
+                toggleYbPhotonKnob.classList.toggle('translate-x-0', !showYbPhotons);
+                ybPhotonHud.textContent = showYbPhotons
+                    ? 'XUNG BỨC XẠ / PHOTON 4f¹⁴: ĐANG BẬT'
+                    : 'XUNG BỨC XẠ / PHOTON 4f¹⁴: ĐÃ TẮT';
+                ybPhotonHud.className = showYbPhotons ? 'text-cyan-400' : 'text-slate-500';
+            });
+
+            toggleYb3DBtn.addEventListener('click', () => {
+                ybIs3D = !ybIs3D;
+                toggleYb3DBtn.textContent = ybIs3D ? 'Góc nhìn: 3D' : 'Góc nhìn: 2D';
+            });
+
+            function renderYbAtom(timestamp) {
+                if (!lastYbAtomTs) lastYbAtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastYbAtomTs) / 1000);
+                lastYbAtomTs = timestamp;
+                if (ybAtomPlaying) {
+                    ybSimTime += dt * ybSpeed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.46;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                // Hào quang phân lớp 4f14 đã lấp đầy 14 electron & xung bức xạ/photon
+                if (showYbPhotons) {
+                    const pulse = 0.86 + 0.14 * Math.sin(timestamp * 0.003);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                    aura.addColorStop(0, `rgba(16, 185, 129, ${0.20 * pulse})`);
+                    aura.addColorStop(0.55, `rgba(6, 182, 212, ${0.12 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (ybAtomPlaying && Math.random() < 0.085 * Math.min(2, ybSpeed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        ybPhotonPulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.56,
+                            y: cy + Math.sin(ang) * maxR * 0.56 * (ybIs3D ? 0.46 : 1),
+                            vx: Math.cos(ang) * 135,
+                            vy: Math.sin(ang) * 135,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isEmerald: Math.random() > 0.38
+                        });
+                    }
+                }
+
+                for (let i = ybPhotonPulses.length - 1; i >= 0; i--) {
+                    const p = ybPhotonPulses[i];
+                    if (ybAtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.92;
+                        p.phase += dt * 24;
+                    }
+                    if (p.life <= 0) {
+                        ybPhotonPulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isEmerald
+                        ? `rgba(52, 211, 153, ${p.life})`
+                        : `rgba(34, 211, 238, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isEmerald ? '#10b981' : '#22d3ee';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                ybShells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = ybIs3D ? shell.tiltY : 1.0;
+                    const rot = ybIs3D ? shell.angle : 0;
+
+                    if (showYbOrbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        aCtx.strokeStyle = sIdx === 3
+                            ? 'rgba(16, 185, 129, 0.40)'
+                            : 'rgba(148, 163, 184, 0.16)';
+                        aCtx.lineWidth = sIdx === 3 ? 1.5 : 1;
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + ybSimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = ybIs3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 14 electron bão hòa của phân lớp 4f14 trên lớp N
+                        const is4f14 = sIdx === 3 && e < 14;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is4f14
+                        });
+                    }
+                });
+
+                // Hạt nhân Yb-174 dao động nhẹ tại tâm
+                const vibAmp = ybAtomPlaying ? 1.15 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(16, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(16, 185, 129, 0.55)');
+                        nGlow.addColorStop(0.55, 'rgba(99, 102, 241, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = ybSimTime * 0.52;
+                        const sortedNuc = ybNucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.21);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#34d399' : '#047857';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = ybIs3D ? (1 + (item.z / maxR) * 0.22) : 1;
+                        const eRad = Math.max(2.2, (item.is4f14 && showYbPhotons ? 3.7 : 2.9) * scale);
+
+                        if (item.is4f14 && showYbPhotons) {
+                            aCtx.shadowBlur = 12;
+                            aCtx.shadowColor = '#10b981';
+                            aCtx.fillStyle = '#a7f3d0';
+                        } else {
+                            aCtx.shadowBlur = 6;
+                            aCtx.shadowColor = '#22d3ee';
+                            aCtx.fillStyle = '#67e8f9';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderYbAtom);
+            }
+            requestAnimationFrame(renderYbAtom);
+
+
+            // =========================================================================
+            // 3. SO SÁNH Yb³⁺ (4f¹³), Yb²⁺ (4f¹⁴) & KIM LOẠI Yb (4f¹⁴ 6s²) + BIỂU ĐỒ PHỔ
+            // =========================================================================
+            const btnYbState3 = document.getElementById('btnYbState3');
+            const btnYbState2 = document.getElementById('btnYbState2');
+            const btnYbStateMetal = document.getElementById('btnYbStateMetal');
+            const ybStateBadgeText = document.getElementById('ybStateBadgeText');
+            const ybStateTitle = document.getElementById('ybStateTitle');
+            const ybStateDesc = document.getElementById('ybStateDesc');
+            const ybStateHighlight = document.getElementById('ybStateHighlight');
+            const ybStateNote = document.getElementById('ybStateNote');
+            const ybSpecHoverReadout = document.getElementById('ybSpecHoverReadout');
+            const ybSpecCanvas = document.getElementById('ybSpectrumCanvas');
+            const sCtx = ybSpecCanvas.getContext('2d');
+
+            let activeYbState = 'Yb3'; // 'Yb3' | 'Yb2' | 'Metal'
+            let ybHoverWl = 1030;
+
+            function syncYbStateButtons() {
+                btnYbState3.className = activeYbState === 'Yb3'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 shadow-yb-emerald transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-emerald-300 hover:text-white transition-all cursor-pointer';
+
+                btnYbState2.className = activeYbState === 'Yb2'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+
+                btnYbStateMetal.className = activeYbState === 'Metal'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-500 text-slate-950 shadow-yb-indigo transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+            }
+
+            btnYbState3.addEventListener('click', () => {
+                activeYbState = 'Yb3';
+                syncYbStateButtons();
+                ybStateBadgeText.textContent = 'Cấu hình 4f¹³ • Khuếch đại & phát xạ laser ~1030–1070 nm';
+                ybStateTitle.textContent = 'Ion Ytterbium(III) — Yb³⁺ (4f¹³)';
+                ybStateDesc.innerHTML = 'Ion <strong class="text-emerald-300">Yb³⁺ (4f¹³)</strong> có giản đồ mức năng lượng đơn giản với chỉ hai đa bội chính (²F₇/₂ và ²F₅/₂), giúp tránh hiện tượng tự dập tắt đa photon và đạt hiệu suất lượng tử rất cao trong sợi quang và tinh thể laser vùng <strong class="text-cyan-300">~1030–1070 nm</strong>.';
+                ybStateHighlight.textContent = 'Laser sợi quang / tinh thể Yb³⁺ ~1030 nm • Ít sinh nhiệt dư';
+                ybStateNote.textContent = 'Khoảng cách năng lượng giữa bước sóng bơm (~915–976 nm) và phát xạ (~1030 nm) gần nhau nên hiệu suất chuyển đổi quang-quang rất cao.';
+                drawYbSpectrumChart();
+            });
+
+            btnYbState2.addEventListener('click', () => {
+                activeYbState = 'Yb2';
+                syncYbStateButtons();
+                ybStateBadgeText.textContent = 'Cấu hình 4f¹⁴ (đã lấp đầy) • Liên hệ trạng thái khử & đồng hồ ¹⁷¹Yb';
+                ybStateTitle.textContent = 'Ion Ytterbium(II) — Yb²⁺ (4f¹⁴ đã lấp đầy)';
+                ybStateDesc.innerHTML = 'Ion <strong class="text-cyan-300">Yb²⁺</strong> có phân lớp <span class="font-mono text-emerald-300">4f¹⁴</span> bão hòa đủ 14 electron, khiến trạng thái +2 của Ytterbium dễ hình thành hơn nhiều lanthanide khác. Trong đồng hồ quang học <span class="font-mono text-white">¹⁷¹Yb</span>, chuyển dịch đồng hồ <span class="font-mono text-emerald-300">¹S₀ → ³P₀ (~578 nm)</span> diễn ra giữa các trạng thái spin/lớp vỏ ngoài đặc trưng.';
+                ybStateHighlight.textContent = 'Phân lớp 4f¹⁴ bão hòa • Vạch đồng hồ ¹⁷¹Yb ~578 nm';
+                ybStateNote.textContent = 'Sự bão hòa 4f¹⁴ tạo nên tính chất hóa học và quang phổ đặc biệt khi so sánh với các lanthanide lân cận.';
+                drawYbSpectrumChart();
+            });
+
+            btnYbStateMetal.addEventListener('click', () => {
+                activeYbState = 'Metal';
+                syncYbStateButtons();
+                ybStateBadgeText.textContent = 'Cấu hình [Xe] 4f¹⁴ 6s² • Kim loại bạc mềm (~6,90–6,97 g/cm³)';
+                ybStateTitle.textContent = 'Kim Loại Ytterbium — Yb (4f¹⁴ 6s²)';
+                ybStateDesc.innerHTML = 'Kim loại Ytterbium có màu trắng bạc, mềm và dễ gia công, nóng chảy ở <span class="font-mono text-amber-300">~824 °C</span> và sôi ở <span class="font-mono text-indigo-300">~1.196 °C</span>. Trong vật lý nguyên tử lạnh, hơi nguyên tử Yb được bẫy bằng laser làm mát để vận hành đồng hồ quang học và thí nghiệm lượng tử.';
+                ybStateHighlight.textContent = 'Đồng vị phổ biến ¹⁷⁴Yb • Nóng chảy ~824 °C • Sôi ~1.196 °C';
+                ybStateNote.textContent = 'Kim loại Yb và hợp kim của nó còn xuất hiện trong các cảm biến/đầu dò đo áp suất cao và thiết bị vật lý chuyên dụng.';
+                drawYbSpectrumChart();
+            });
+
+            // Hàm tính cường độ tín hiệu quang học/chuyển dịch (0..1) trên dải 550 - 1120 nm
+            function getYbSpectralCurve(wl) {
+                // Vạch chuyển dịch đồng hồ quang học 171Yb quanh ~578 nm (1S0 -> 3P0)
+                const clockLine578 = 0.92 * Math.exp(-Math.pow((wl - 578) / 14, 2));
+                // Vùng bơm Yb3+ (~940–976 nm) và đỉnh phát xạ laser Yb3+ (~1030–1070 nm)
+                const pumpBand960 = (activeYbState === 'Yb3' ? 0.52 : 0.22) * Math.exp(-Math.pow((wl - 960) / 28, 2));
+                const laserBand1030 = (activeYbState === 'Yb3' ? 0.98 : (activeYbState === 'Yb2' ? 0.35 : 0.28)) * Math.exp(-Math.pow((wl - 1030) / 36, 2));
+                return Math.min(1, 0.05 + clockLine578 + pumpBand960 + laserBand1030);
+            }
+
+            function drawYbSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = ybSpecCanvas.getBoundingClientRect();
+                const width = rect.width || ybSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                ybSpecCanvas.width = width * dpr;
+                ybSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 38;
+                const padR = 16;
+                const padT = 18;
+                const padB = 28;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 550;
+                const maxWl = 1120;
+                const spanWl = maxWl - minWl;
+
+                // Trục bước sóng 550 nm -> 1120 nm
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [578, 700, 850, 960, 1030, 1100].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    const isKey = wl === 578 || wl === 1030;
+                    sCtx.fillStyle = wl === 578 ? '#34d399' : (wl === 1030 ? '#22d3ee' : '#94a3b8');
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 17);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = isKey ? 'rgba(52, 211, 153, 0.25)' : 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                // Tô diện tích phổ
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getYbSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = 'rgba(16, 185, 129, 0.20)';
+                sCtx.fill();
+
+                // Vẽ đường phổ chính
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getYbSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = '#34d399';
+                sCtx.lineWidth = 2.4;
+                sCtx.stroke();
+
+                // Điểm tương tác khi di chuột
+                const hx = padL + ((ybHoverWl - minWl) / spanWl) * plotW;
+                const val = getYbSpectralCurve(ybHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = ybHoverWl < 750 ? '#34d399' : '#22d3ee';
+                sCtx.fill();
+
+                let featureNote = 'Vùng phổ chuyển dịch / phát xạ Yb';
+                if (Math.abs(ybHoverWl - 578) < 28) {
+                    featureNote = 'Đồng hồ quang học ¹⁷¹Yb (¹S₀ → ³P₀ ~578 nm)';
+                } else if (Math.abs(ybHoverWl - 1030) < 42) {
+                    featureNote = 'Dải phát xạ laser Yb³⁺ (~1030–1070 nm)';
+                } else if (Math.abs(ybHoverWl - 960) < 35) {
+                    featureNote = 'Vùng bơm quang học Yb³⁺ (~940–976 nm)';
+                }
+
+                ybSpecHoverReadout.textContent =
+                    `${Math.round(ybHoverWl)} nm • Cường độ tương đối: ${Math.round(val * 100)}% • ${featureNote}`;
+            }
+
+            ybSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = ybSpecCanvas.getBoundingClientRect();
+                const padL = 38;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                ybHoverWl = 550 + relX * 570;
+                drawYbSpectrumChart();
+            });
+
+            ybSpecCanvas.addEventListener('mouseleave', () => {
+                ybHoverWl = 1030;
+                drawYbSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawYbSpectrumChart);
+            drawYbSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ A: ĐỒNG HỒ ¹⁷¹Yb | CHẾ ĐỘ B: LASER Yb³⁺ ~1030 nm)
+            // =========================================================================
+            const btnYbLabA = document.getElementById('btnYbLabA');
+            const btnYbLabB = document.getElementById('btnYbLabB');
+            const ybClockPanel = document.getElementById('ybClockPanel');
+            const ybLaserPanel = document.getElementById('ybLaserPanel');
+            const ybLabNoteCard = document.getElementById('ybLabNoteCard');
+            const ybLabLeftTag = document.getElementById('ybLabLeftTag');
+            const ybLabRightTag = document.getElementById('ybLabRightTag');
+
+            const laserStabilitySlider = document.getElementById('laserStabilitySlider');
+            const laserStabilityValue = document.getElementById('laserStabilityValue');
+            const trapTempSlider = document.getElementById('trapTempSlider');
+            const trapTempValue = document.getElementById('trapTempValue');
+            const clockFreqOffsetText = document.getElementById('clockFreqOffsetText');
+            const clockPrecisionText = document.getElementById('clockPrecisionText');
+
+            const ybPumpSlider = document.getElementById('ybPumpSlider');
+            const ybPumpValue = document.getElementById('ybPumpValue');
+            const convEffSlider = document.getElementById('convEffSlider');
+            const convEffValue = document.getElementById('convEffValue');
+            const ybLaserPowerOutText = document.getElementById('ybLaserPowerOutText');
+            const ybWasteHeatText = document.getElementById('ybWasteHeatText');
+
+            const ybLabCanvas = document.getElementById('ybLabCanvas');
+            const lCtx = ybLabCanvas.getContext('2d');
+            const ybLabWrapper = document.getElementById('yb-lab-canvas-wrapper');
+
+            let currentYbLabMode = 'clock'; // 'clock' = ¹⁷¹Yb optical lattice clock (~578 nm), 'laser' = Yb³⁺ (~1030 nm)
+            let clockStabilityPct = 92; // 10 .. 100%
+            let trapTempUk = 2.5;       // 0.5 .. 20 µK
+            let ybPumpWatts = 120;      // 0 .. 250 W
+            let convEffPct = 68;        // 15 .. 85%
+
+            function computeClockMetrics() {
+                const stabFactor = clockStabilityPct / 100;
+                const tempFactor = Math.max(0.05, 1 - (trapTempUk - 0.5) / 22);
+                const quality = Math.min(1, Math.max(0.02, stabFactor * 0.65 + tempFactor * 0.35));
+
+                // Độ lệch tần số tương đối dao động từ ~10^-15 (kém ổn định hơn) tới ~10^-18 (cực kỳ ổn định)
+                const exponent = -(15.2 + quality * 2.9);
+                const mantissa = (1.2 + (1 - quality) * 7.5).toFixed(1).replace('.', ',');
+                const expInt = Math.round(exponent);
+                const offsetStr = `${mantissa} × 10⁻${Math.abs(expInt)}`;
+
+                // Thời gian lệch 1 giây ước tính tương ứng
+                const billionYears = (0.04 + Math.pow(quality, 2.2) * 13.8).toFixed(1).replace('.', ',');
+                const precisionStr = `~1 giây / ~${billionYears} tỷ năm`;
+
+                return { quality, offsetStr, precisionStr };
+            }
+
+            function computeYbLaserMetrics() {
+                const outW = ybPumpWatts * (convEffPct / 100);
+                const heatW = Math.max(0, ybPumpWatts - outW);
+                return { outW, heatW };
+            }
+
+            function updateYbLabReadouts() {
+                laserStabilityValue.textContent = `${clockStabilityPct}%`;
+                trapTempValue.textContent = `${trapTempUk.toFixed(1).replace('.', ',')} µK`;
+
+                const { offsetStr, precisionStr } = computeClockMetrics();
+                clockFreqOffsetText.textContent = offsetStr;
+                clockPrecisionText.textContent = precisionStr;
+
+                ybPumpValue.textContent = `${ybPumpWatts} W`;
+                convEffValue.textContent = `${convEffPct}%`;
+
+                const { outW, heatW } = computeYbLaserMetrics();
+                ybLaserPowerOutText.textContent = `${outW.toFixed(1).replace('.', ',')} W`;
+                ybWasteHeatText.textContent = `${heatW.toFixed(1).replace('.', ',')} W`;
+            }
+
+            btnYbLabA.addEventListener('click', () => {
+                currentYbLabMode = 'clock';
+                btnYbLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 shadow-yb-emerald transition-all cursor-pointer';
+                btnYbLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+                ybClockPanel.classList.remove('hidden');
+                ybLaserPanel.classList.add('hidden');
+                ybLabNoteCard.innerHTML = '<strong class="text-emerald-300">Đồng hồ mạng quang học ¹⁷¹Yb (¹S₀ → ³P₀ ~578 nm):</strong> Hàng nghìn nguyên tử ¹⁷¹Yb được làm lạnh tới mức micro-Kelvin và giữ trong mạng giao thoa ánh sáng (optical lattice), cho phép khóa laser hỏi vào vạch chuyển dịch quang học tần số ~518 THz (~578 nm) với độ sai lệch cực nhỏ.';
+                ybLabLeftTag.textContent = 'CHẾ ĐỘ A: ĐỒNG HỒ MẠNG QUANG HỌC ¹⁷¹Yb (~578 nm)';
+                ybLabLeftTag.className = 'text-emerald-300';
+                ybLabRightTag.textContent = 'CHUYỂN DỊCH ¹S₀ → ³P₀ • SIÊU ỔN ĐỊNH';
+            });
+
+            btnYbLabB.addEventListener('click', () => {
+                currentYbLabMode = 'laser';
+                btnYbLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer';
+                btnYbLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-emerald-300 hover:text-white transition-all cursor-pointer';
+                ybLaserPanel.classList.remove('hidden');
+                ybClockPanel.classList.add('hidden');
+                ybLabNoteCard.innerHTML = '<strong class="text-cyan-300">Laser &amp; khuếch đại công suất cao Yb³⁺ (~1030 nm):</strong> Dải phát xạ rộng quanh ~1030 nm kết hợp hiệu suất chuyển đổi quang-quang cao giúp hệ thống Yb³⁺ đạt công suất đầu ra lớn và tạo xung siêu ngắn với lượng nhiệt dư thấp.';
+                ybLabLeftTag.textContent = 'CHẾ ĐỘ B: LASER & KHUẾCH ĐẠI Yb³⁺ (~1030 nm)';
+                ybLabLeftTag.className = 'text-cyan-300';
+                ybLabRightTag.textContent = 'HIỆU SUẤT CAO • ÍT NHIỆT DƯ';
+            });
+
+            laserStabilitySlider.addEventListener('input', (e) => {
+                clockStabilityPct = parseInt(e.target.value, 10);
+                updateYbLabReadouts();
+            });
+            trapTempSlider.addEventListener('input', (e) => {
+                trapTempUk = parseFloat(e.target.value);
+                updateYbLabReadouts();
+            });
+            ybPumpSlider.addEventListener('input', (e) => {
+                ybPumpWatts = parseInt(e.target.value, 10);
+                updateYbLabReadouts();
+            });
+            convEffSlider.addEventListener('input', (e) => {
+                convEffPct = parseInt(e.target.value, 10);
+                updateYbLabReadouts();
+            });
+
+            function resizeYbLabCanvas() {
+                const rect = ybLabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                ybLabCanvas.width = rect.width * dpr;
+                ybLabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeYbLabCanvas);
+            resizeYbLabCanvas();
+
+            // Các nguyên tử ¹⁷¹Yb trong mạng giao thoa quang học
+            const latticeAtoms = [];
+            for (let r = 0; r < 3; r++) {
+                for (let c = 0; c < 7; c++) {
+                    latticeAtoms.push({
+                        u: (c + 0.5) / 7,
+                        v: (r + 0.5) / 3,
+                        phase: r * 1.4 + c * 0.8
+                    });
+                }
+            }
+
+            function renderYbLab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = ybLabCanvas.width / dpr;
+                const height = ybLabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderYbLab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                if (currentYbLabMode === 'clock') {
+                    // Mô phỏng bẫy mạng quang học ¹⁷¹Yb & sóng dao động khóa pha ~578 nm
+                    const { quality } = computeClockMetrics();
+                    const noiseAmp = (1 - quality) * 18;
+
+                    const padX = 24;
+                    const trapH = Math.max(120, height * 0.46);
+                    const trapY = 24;
+                    const trapW = width - padX * 2;
+
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+                    lCtx.strokeStyle = 'rgba(52, 211, 153, 0.38)';
+                    lCtx.lineWidth = 1.5;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, trapY, trapW, trapH, 16);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Các nút thế mạng quang học (optical lattice sites)
+                    latticeAtoms.forEach(at => {
+                        const baseX = padX + 26 + at.u * (trapW - 52);
+                        const baseY = trapY + 24 + at.v * (trapH - 42);
+
+                        const jx = Math.sin(timestamp * 0.015 + at.phase) * noiseAmp * 0.45;
+                        const jy = Math.cos(timestamp * 0.018 + at.phase) * noiseAmp * 0.45;
+
+                        lCtx.beginPath();
+                        lCtx.arc(baseX + jx, baseY + jy, 4.5, 0, Math.PI * 2);
+                        lCtx.fillStyle = quality > 0.75 ? '#34d399' : '#22d3ee';
+                        lCtx.fill();
+                    });
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.fillStyle = '#a7f3d0';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillText(`MẠNG GIAO THOA ¹⁷¹Yb (T = ${trapTempUk.toFixed(1)} µK • ĐỘ ỔN ĐỊNH ${clockStabilityPct}%)`, padX + 14, trapY + 16);
+
+                    // Dạng sóng dao động chuẩn thời gian quang học ~578 nm ở nửa dưới Canvas
+                    const waveTop = trapY + trapH + 18;
+                    const waveBot = height - 48;
+                    const waveMid = (waveTop + waveBot) / 2;
+                    const waveAmp = Math.max(14, Math.min(34, (waveBot - waveTop) * 0.36));
+
+                    lCtx.strokeStyle = 'rgba(71, 85, 105, 0.3)';
+                    lCtx.beginPath();
+                    lCtx.moveTo(padX, waveMid);
+                    lCtx.lineTo(width - padX, waveMid);
+                    lCtx.stroke();
+
+                    lCtx.beginPath();
+                    for (let x = padX; x <= width - padX; x += 2) {
+                        const jitter = Math.sin(x * 0.19 + timestamp * 0.025) * noiseAmp * 0.55;
+                        const y = waveMid + Math.sin(x * 0.065 - timestamp * 0.01) * waveAmp + jitter;
+                        if (x === padX) lCtx.moveTo(x, y);
+                        else lCtx.lineTo(x, y);
+                    }
+                    lCtx.strokeStyle = quality > 0.7 ? '#34d399' : '#fbbf24';
+                    lCtx.lineWidth = 2.2;
+                    lCtx.stroke();
+
+                    lCtx.fillStyle = '#94a3b8';
+                    lCtx.fillText('TÍN HIỆU DAO ĐỘNG KHÓA VẠCH ¹S₀ → ³P₀ (~578 nm)', padX, waveTop + 10);
+                } else {
+                    // Mô phỏng Laser & khuếch đại công suất cao Yb³⁺ (~1030 nm)
+                    const { outW } = computeYbLaserMetrics();
+                    const outNorm = Math.min(1, outW / 200);
+                    const cy = height * 0.46;
+
+                    const pumpStartX = Math.max(20, width * 0.06);
+                    const gainStartX = width * 0.28;
+                    const gainEndX = width * 0.68;
+                    const outEndX = width * 0.94;
+
+                    // Buồng / sợi quang khuếch đại pha Yb³⁺
+                    lCtx.fillStyle = 'rgba(30, 41, 59, 0.75)';
+                    lCtx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+                    lCtx.lineWidth = 1.5;
+                    lCtx.beginPath();
+                    lCtx.roundRect(gainStartX, cy - 26, gainEndX - gainStartX, 52, 12);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Tia bơm đi vào bên trái
+                    const pumpAlpha = Math.min(0.85, (ybPumpWatts / 250) * 0.8 + 0.1);
+                    lCtx.strokeStyle = `rgba(129, 140, 248, ${pumpAlpha})`;
+                    lCtx.lineWidth = 3;
+                    lCtx.beginPath();
+                    lCtx.moveTo(pumpStartX, cy);
+                    lCtx.lineTo(gainStartX, cy);
+                    lCtx.stroke();
+
+                    // Chùm tia laser Yb³⁺ (~1030 nm) khuếch đại mạnh dần và phát ra bên phải
+                    const beamHalfH = 4 + outNorm * 16;
+                    const pulse = 0.88 + 0.12 * Math.sin(timestamp * 0.012);
+
+                    const beamGrad = lCtx.createLinearGradient(gainStartX, 0, outEndX, 0);
+                    beamGrad.addColorStop(0, `rgba(52, 211, 153, ${0.25 + outNorm * 0.35})`);
+                    beamGrad.addColorStop(1, `rgba(34, 211, 238, ${0.35 + outNorm * 0.55 * pulse})`);
+
+                    lCtx.fillStyle = beamGrad;
+                    lCtx.beginPath();
+                    lCtx.moveTo(gainStartX + 10, cy - 4);
+                    lCtx.lineTo(gainEndX, cy - beamHalfH * 0.78);
+                    lCtx.lineTo(outEndX, cy - beamHalfH);
+                    lCtx.lineTo(outEndX, cy + beamHalfH);
+                    lCtx.lineTo(gainEndX, cy + beamHalfH * 0.78);
+                    lCtx.lineTo(gainStartX + 10, cy + 4);
+                    lCtx.closePath();
+                    lCtx.fill();
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'center';
+                    lCtx.fillStyle = '#a5b4fc';
+                    lCtx.fillText(`BƠM ${ybPumpWatts}W`, (pumpStartX + gainStartX) / 2, cy - 14);
+
+                    lCtx.fillStyle = '#6ee7b7';
+                    lCtx.fillText(`MÔI TRƯỜNG Yb³⁺ (${convEffPct}%)`, (gainStartX + gainEndX) / 2, cy - 34);
+
+                    lCtx.fillStyle = '#22d3ee';
+                    lCtx.fillText(`~1030 nm • ${outW.toFixed(1)} W`, (gainEndX + outEndX) / 2, cy - beamHalfH - 12);
+
+                    // Dạng sóng xung laser siêu nhanh bên dưới
+                    const waveY = height * 0.76;
+                    const waveAmp = Math.max(8, Math.min(28, outNorm * 26));
+                    lCtx.beginPath();
+                    for (let x = 24; x <= width - 24; x += 2) {
+                        const env = Math.pow(Math.abs(Math.sin(x * 0.025 - timestamp * 0.006)), 4);
+                        const y = waveY - Math.abs(Math.sin(x * 0.14 - timestamp * 0.015)) * waveAmp * (0.25 + 0.75 * env);
+                        if (x === 24) lCtx.moveTo(x, y);
+                        else lCtx.lineTo(x, y);
+                    }
+                    lCtx.strokeStyle = '#22d3ee';
+                    lCtx.lineWidth = 2;
+                    lCtx.stroke();
+                }
+
+                requestAnimationFrame(renderYbLab);
+            }
+
+            updateYbLabReadouts();
+            requestAnimationFrame(renderYbLab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ YTTERBIUM
+            // =========================================================================
+            const ybQuizData = [
+                {
+                    question: '1. Cấu hình electron của Ytterbium (Z = 70) nổi bật ra sao trong nhóm Lanthanide?',
+                    options: [
+                        '[Xe] 4f¹⁴ 6s² — phân lớp 4f đã lấp đầy trọn vẹn 14 electron',
+                        '[Xe] 4f⁷ 6s² — phân lớp 4f chỉ có 7 electron',
+                        '[Ne] 3s² 3p⁶ — có cấu hình khí hiếm nhẹ'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Ytterbium có số hiệu Z = 70, nguyên tử khối ~173,05 u và cấu hình [Xe] 4f¹⁴ 6s² với phân lớp 4f bão hòa đủ 14 electron.'
+                },
+                {
+                    question: '2. Đồng hồ mạng quang học ¹⁷¹Yb sử dụng chuyển dịch quang học nào quanh bước sóng ~578 nm?',
+                    options: [
+                        'Chuyển dịch ¹S₀ → ³P₀ (~578 nm) của nguyên tử ¹⁷¹Yb được giữ trong mạng quang học siêu lạnh',
+                        'Chuyển dịch phân hạch hạt nhân của Uranium-235',
+                        'Phát xạ tia hồng ngoại nhiệt từ dây tóc vonfram'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Đồng hồ mạng quang học ¹⁷¹Yb khóa laser hỏi vào chuyển dịch ¹S₀ → ³P₀ (~578 nm) để đạt độ ổn định tần số và độ chính xác thời gian cực cao.'
+                },
+                {
+                    question: '3. Nguyên tố Ytterbium được phát hiện lần đầu năm 1878 tại Geneva bởi ai?',
+                    options: [
+                        'Jean Charles Galissard de Marignac (từ erbia / ytterbia, gắn với Ytterby)',
+                        'Marie Curie và Pierre Curie',
+                        'Dmitri Mendeleev và Lothar Meyer'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Năm 1878 tại Geneva, Jean Charles Galissard de Marignac đã tách phân đoạn mới từ erbia và đặt tên ytterbia (Ytterbium) gắn với địa danh Ytterby.'
+                }
+            ];
+
+            const ybQuizContainer = document.getElementById('ybQuizContainer');
+            const ybQuizScore = document.getElementById('ybQuizScore');
+            const resetYbQuizBtn = document.getElementById('resetYbQuizBtn');
+            let ybQuizAnswers = [null, null, null];
+
+            function renderYbQuiz() {
+                ybQuizContainer.innerHTML = '';
+                let score = 0;
+                ybQuizAnswers.forEach((ans, idx) => {
+                    if (ans === ybQuizData[idx].correct) score++;
+                });
+                ybQuizScore.textContent = `${score} / ${ybQuizData.length}`;
+
+                ybQuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = ybQuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-emerald-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            ybQuizAnswers[qIdx] = oIdx;
+                            renderYbQuiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (ybQuizAnswers[qIdx] !== null) {
+                        const ok = ybQuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để kiểm tra và xem giải thích.';
+                    }
+                    card.appendChild(fb);
+
+                    ybQuizContainer.appendChild(card);
+                });
+            }
+
+            resetYbQuizBtn.addEventListener('click', () => {
+                ybQuizAnswers = [null, null, null];
+                renderYbQuiz();
+            });
+
+            renderYbQuiz();
+        });
+    </script>
+</body>
+</html>
